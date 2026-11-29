@@ -71,6 +71,17 @@ export function App() {
           '-=0.7'
         )
         .from(
+          '.gs-hero-ornament',
+          {
+            scaleX: 0,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.12,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.65'
+        )
+        .from(
           '.gs-hero-text',
           {
             y: 22,
@@ -79,7 +90,7 @@ export function App() {
             stagger: 0.1,
             clearProps: 'transform,opacity',
           },
-          '-=0.65'
+          '-=0.55'
         )
         .from(
           '.gs-hero-line',
@@ -105,6 +116,17 @@ export function App() {
 
       gsap.to('.gs-hero-monogram', {
         yPercent: -12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#inicio',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      gsap.to('.gs-hero-chef', {
+        yPercent: 4,
         ease: 'none',
         scrollTrigger: {
           trigger: '#inicio',
