@@ -46,47 +46,56 @@ export function App() {
         .from('.gs-hero-kitchen', {
           scale: 1.14,
           opacity: 0,
-          duration: 1.2,
+          duration: 1.15,
           clearProps: 'opacity',
         })
-        .from(
-          '.gs-hero-monogram',
-          {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            clearProps: 'opacity',
-          },
-          '-=0.85'
-        )
         .from(
           '.gs-hero-chef',
           {
             y: 36,
-            scale: 0.96,
+            scale: 0.97,
             opacity: 0,
             duration: 1,
             clearProps: 'transform,opacity',
           },
-          '-=0.7'
+          '-=0.75'
+        )
+        .from(
+          '.gs-hero-eyebrow',
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.65'
+        )
+        .from(
+          '.gs-hero-title',
+          {
+            y: 32,
+            opacity: 0,
+            duration: 0.9,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.55'
+        )
+        .from(
+          '.gs-hero-signature',
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.55'
         )
         .from(
           '.gs-hero-ornament',
           {
             scaleX: 0,
             opacity: 0,
-            duration: 0.75,
-            stagger: 0.12,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.65'
-        )
-        .from(
-          '.gs-hero-text',
-          {
-            y: 22,
-            opacity: 0,
-            duration: 0.85,
+            duration: 0.7,
             stagger: 0.1,
             clearProps: 'transform,opacity',
           },
@@ -96,26 +105,25 @@ export function App() {
           '.gs-hero-line',
           {
             scaleX: 0,
-            duration: 0.7,
+            duration: 0.65,
             clearProps: 'transform',
           },
-          '-=0.6'
+          '-=0.55'
+        )
+        .from(
+          '.gs-hero-actions',
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.75,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.45'
         );
 
       // Paralaxe sutil controlada no scroll do Hero
       gsap.to('.gs-hero-kitchen', {
         yPercent: 10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#inicio',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.to('.gs-hero-monogram', {
-        yPercent: -12,
         ease: 'none',
         scrollTrigger: {
           trigger: '#inicio',
