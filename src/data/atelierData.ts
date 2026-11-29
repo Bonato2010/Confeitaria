@@ -26,7 +26,7 @@ export const WHATSAPP_CONFIG = {
 
 export const INSTAGRAM_CONFIG = {
   handle: '@ateliedaniartconfeitaria',
-  url: 'https://www.instagram.com/',
+  url: 'https://www.instagram.com/ateliedaniartconfeitaria/',
 };
 
 export function buildWhatsAppUrl(customMessage?: string): string | null {

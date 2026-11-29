@@ -34,3 +34,12 @@
   gap: 1rem;
   margin-top: 0.75rem;
 }
+
+.contact__btn-disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.contact__btn-disabled:hover {
+  transform: none;
+}

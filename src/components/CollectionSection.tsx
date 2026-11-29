@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { COLLECTION_ITEMS } from '../data/atelierData';
-import { AtelierLightbox } from './AtelierLightbox';
 import './CollectionSection.css';
+
+const AtelierLightbox = lazy(() =>
+  import('./AtelierLightbox').then((mod) => ({ default: mod.AtelierLightbox }))
+);
 
 export function CollectionSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number>(-1);
@@ -53,12 +56,16 @@ export function CollectionSection() {
         </div>
       </div>
 
-      <AtelierLightbox
-        open={lightboxIndex >= 0}
-        index={lightboxIndex}
-        slides={slides}
-        onClose={() => setLightboxIndex(-1)}
-      />
+      {lightboxIndex >= 0 && (
+        <Suspense fallback={null}>
+          <AtelierLightbox
+            open={lightboxIndex >= 0}
+            index={lightboxIndex}
+            slides={slides}
+            onClose={() => setLightboxIndex(-1)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

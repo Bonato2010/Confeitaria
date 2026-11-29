@@ -31,8 +31,8 @@ export function ContactSection() {
           ) : (
             <button
               type="button"
-              className="btn btn-primary"
-              aria-disabled="true"
+              className="btn btn-outline contact__btn-disabled"
+              disabled
               title="Número oficial de WhatsApp será configurado em breve"
             >
               <MessageCircle size={18} aria-hidden="true" />

@@ -1,19 +1,21 @@
 .atelier-lightbox {
-  --yarl__color_backdrop: rgba(24, 14, 9, 0.94);
+  z-index: 2000;
+  --yarl__color_backdrop: rgba(24, 14, 9, 0.97);
   --yarl__color_button: #fbf7f0;
   --yarl__color_button_active: #dfcdb7;
   --yarl__slide_captions_container_background: linear-gradient(
     to top,
-    rgba(24, 14, 9, 0.85),
+    rgba(24, 14, 9, 0.88),
     transparent
   );
 }
 
 .atelier-lightbox .yarl__slide_title {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
   font-weight: 500;
   color: var(--color-ivory);
+  white-space: normal;
 }
 
 .atelier-lightbox .yarl__slide_description {

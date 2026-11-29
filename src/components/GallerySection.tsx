@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Expand } from 'lucide-react';
-import { AtelierLightbox, type LightboxSlide } from './AtelierLightbox';
+import type { LightboxSlide } from './AtelierLightbox';
 import './GallerySection.css';
+
+const AtelierLightbox = lazy(() =>
+  import('./AtelierLightbox').then((mod) => ({ default: mod.AtelierLightbox }))
+);
 
 const GALLERY_IMAGES: LightboxSlide[] = [
   {
@@ -69,12 +73,16 @@ export function GallerySection() {
         </div>
       </div>
 
-      <AtelierLightbox
-        open={lightboxIndex >= 0}
-        index={lightboxIndex}
-        slides={GALLERY_IMAGES}
-        onClose={() => setLightboxIndex(-1)}
-      />
+      {lightboxIndex >= 0 && (
+        <Suspense fallback={null}>
+          <AtelierLightbox
+            open={lightboxIndex >= 0}
+            index={lightboxIndex}
+            slides={GALLERY_IMAGES}
+            onClose={() => setLightboxIndex(-1)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

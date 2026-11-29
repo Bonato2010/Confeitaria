@@ -18,7 +18,7 @@ export function Navbar() {
   const handleLinkClick = () => setMenuOpen(false);
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <header className={`navbar ${scrolled || menuOpen ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <a href="#inicio" className="navbar__brand" aria-label="Ateliê Dani Art Confeitaria - Início">
           <span className="navbar__brand-main">Ateliê Dani Art</span>
