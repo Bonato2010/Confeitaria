@@ -5,6 +5,9 @@ export interface CollectionItem {
   description: string;
   image: string;
   alt: string;
+  /** Nota opcional de encomenda (ex: disponibilidade sob consulta) */
+  orderNote?: string;
+  /** Indica se a imagem é referência conceitual (true) ou fotografia real do produto (false) */
   isConceptual?: boolean;
 }
 
@@ -14,9 +17,17 @@ export interface OrderStep {
   description: string;
 }
 
+export const BRAND_INFO = {
+  name: 'Ateliê Dani Art',
+  subtitle: 'Confeitaria',
+  fullName: 'Ateliê Dani Art Confeitaria',
+  /** Frase conceitual provisória — substituir pelo slogan oficial da cliente quando definido */
+  tagline: 'Confeitaria artesanal com estética francesa e atendimento sob encomenda.',
+};
+
 export const WHATSAPP_CONFIG = {
   /**
-   * Preencher posteriormente com o número oficial no formato internacional,
+   * Preencher com o número oficial da cliente no formato internacional,
    * apenas dígitos (ex: '5511999999999').
    */
   phoneNumber: '',
@@ -47,35 +58,42 @@ export const NAV_LINKS = [
   { label: 'Contato', href: '#contato' },
 ];
 
+/**
+ * Estrutura editorial provisória da coleção.
+ * Substituir pelos produtos reais, descrições e fotografias confirmadas pela cliente.
+ */
 export const COLLECTION_ITEMS: CollectionItem[] = [
   {
-    id: 'entremets-autorais',
-    category: 'Alta Pâtisserie',
-    title: 'Entremets & Glaçagem Espelhada',
+    id: 'colecao-assinatura',
+    category: 'Linha Autoral',
+    title: 'Criações de Pâtisserie',
     description:
-      'Camadas delicadas de mousse, texturas crocantes e acabamento espelhado em chocolate e caramelo.',
+      'Doces e sobremesas preparados sob encomenda com atenção ao equilíbrio de texturas e apresentação.',
     image: '/images/hero-patisserie.jpg',
-    alt: 'Composição editorial de alta confeitaria com acabamento em chocolate e caramelo',
+    alt: 'Referência visual de confeitaria artesanal com acabamento em chocolate e caramelo',
+    orderNote: 'Sob consulta',
     isConceptual: true,
   },
   {
-    id: 'viennoiserie-artesanal',
-    category: 'Forno & Massa Folhada',
-    title: 'Criações de Balcão & Viennoiserie',
+    id: 'colecao-celebracoes',
+    category: 'Ocasiões Especiais',
+    title: 'Bolos & Mesas Personalizadas',
     description:
-      'Preparos artesanais com fermentação cuidadosa, manteiga de qualidade e textura folhada dourada.',
+      'Composições planejadas de acordo com o estilo da celebração e a identidade visual do evento.',
     image: '/images/atelier-atmosphere.jpg',
-    alt: 'Atmosfera acolhedora de pâtisserie com vitrine artesanal iluminada por luz natural',
+    alt: 'Referência visual de ambiente de pâtisserie artesanal',
+    orderNote: 'Sob encomenda',
     isConceptual: true,
   },
   {
-    id: 'selecao-ingredientes',
-    category: 'Matéria-Prima',
-    title: 'Ingredientes Selecionados',
+    id: 'colecao-materia-prima',
+    category: 'Curadoria',
+    title: 'Seleção de Ingredientes',
     description:
-      'Cacau nobre, favas de baunilha, manteiga fresca e castanhas escolhidas para cada receita sob encomenda.',
+      'Preparo artesanal em pequena escala com foco em frescor, técnica e cuidado em cada etapa.',
     image: '/images/ingredients-still-life.jpg',
-    alt: 'Natureza-morta gastronômica com ingredientes nobres de confeitaria',
+    alt: 'Referência visual de ingredientes selecionados de confeitaria',
+    orderNote: 'Produção artesanal',
     isConceptual: true,
   },
 ];
@@ -84,17 +102,17 @@ export const CUSTOM_ORDER_HIGHLIGHTS = [
   {
     title: 'Celebrações Íntimas & Eventos',
     description:
-      'Bolos e doces autorais planejados de acordo com a paleta, o tema e o número de convidados da sua ocasião.',
+      'Projetos pensados em harmonia com a estética da sua ocasião, respeitando o número de convidados.',
   },
   {
     title: 'Produção Sob Encomenda',
     description:
-      'Cada pedido é preparado exclusivamente para a data combinada, priorizando frescor, equilíbrio e apresentação.',
+      'Cada pedido é preparado exclusivamente para a data combinada, priorizando frescor e apresentação.',
   },
   {
     title: 'Atendimento Personalizado',
     description:
-      'Alinhamento direto de sabores, acabamentos e disponibilidade de agenda antes da confirmação.',
+      'Alinhamento direto de detalhes, acabamentos e disponibilidade de agenda antes da confirmação.',
   },
 ];
 
@@ -103,13 +121,13 @@ export const ORDER_STEPS: OrderStep[] = [
     step: '01',
     title: 'Escolha a ocasião',
     description:
-      'Defina a data desejada, o estilo da celebração e a quantidade estimada de convidados.',
+      'Compartilhe a data desejada, o estilo da celebração e a quantidade estimada de convidados.',
   },
   {
     step: '02',
-    title: 'Alinhamento de sabores',
+    title: 'Alinhamento de detalhes',
     description:
-      'Conversamos sobre combinações, acabamentos visuais e disponibilidade na agenda do ateliê.',
+      'Conversamos sobre possibilidades, acabamentos visuais e disponibilidade na agenda do ateliê.',
   },
   {
     step: '03',
