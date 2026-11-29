@@ -8,41 +8,49 @@ export function Hero() {
       className="hero"
       aria-label="Apresentação do Ateliê Dani Art Confeitaria Artesanal"
     >
+      {/* CAMADA 1 — COZINHA */}
       <div className="hero__backdrop" aria-hidden="true">
         <img
           src="/images/hero-kitchen.jpg"
           alt=""
-          className="hero__kitchen-bg"
+          className="hero__kitchen-bg gs-hero-kitchen"
           fetchPriority="high"
         />
         <div className="hero__overlay" />
       </div>
 
-      <div className="container hero__layout">
-        <div className="hero__portrait-wrap gs-hero">
-          <div className="hero__portrait-frame">
-            <img
-              src="/images/hero-chef.jpg"
-              alt="Confeiteira do Ateliê Dani Art Confeitaria Artesanal com braços cruzados"
-              className="hero__portrait-img"
-              fetchPriority="high"
-            />
-          </div>
+      <div className="container hero__stage">
+        {/* CAMADA 2 — MONOGRAMA EDITORIAL (atrás da confeiteira) */}
+        <div className="hero__monogram-layer gs-hero-monogram" aria-hidden="true">
+          <span className="hero__monogram-letters serif-title">
+            <span className="hero__monogram-d">D</span>
+            <span className="hero__monogram-a serif-italic">A</span>
+          </span>
         </div>
 
-        <div className="hero__brand-col">
-          <span className="hero__eyebrow gs-hero">Pâtisserie &amp; Encomendas</span>
+        {/* CAMADA 3 — CONFEITEIRA COM TRANSPARÊNCIA REAL */}
+        <div className="hero__chef-layer gs-hero-chef">
+          <img
+            src="/images/hero-chef-cutout.png"
+            alt="Confeiteira do Ateliê Dani Art Confeitaria Artesanal"
+            className="hero__chef-img"
+            fetchPriority="high"
+          />
+        </div>
 
-          <h1 className="hero__title serif-title gs-hero">
-            Ateliê Dani Art
+        {/* CAMADA 2b & 4 — IDENTIDADE DA MARCA E DETALHES EDITORIAIS */}
+        <div className="hero__brand-layer">
+          <span className="hero__eyebrow gs-hero-text">Pâtisserie &amp; Encomendas</span>
+
+          <h1 className="hero__title serif-title gs-hero-text">
+            Ateliê <span className="serif-italic">Dani Art</span>
           </h1>
 
-          <p className="hero__signature gs-hero">
-            <span className="hero__signature-line" aria-hidden="true" />
-            <span>Confeitaria Artesanal</span>
-          </p>
+          <div className="hero__divider gs-hero-line" aria-hidden="true" />
 
-          <div className="hero__actions gs-hero">
+          <p className="hero__signature gs-hero-text">Confeitaria Artesanal</p>
+
+          <div className="hero__actions gs-hero-text">
             <a href="#colecao" className="btn btn-primary">
               <span>Explorar Coleção</span>
               <ArrowRight size={16} aria-hidden="true" />

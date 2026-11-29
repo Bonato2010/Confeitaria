@@ -2,12 +2,13 @@
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   color: var(--color-ivory);
   overflow: hidden;
-  padding-block: 6.5rem 4.5rem;
+  padding-top: 5.5rem;
 }
 
+/* CAMADA 1 — COZINHA */
 .hero__backdrop {
   position: absolute;
   inset: 0;
@@ -22,6 +23,7 @@
   object-position: center;
   filter: blur(5px);
   transform: scale(1.06);
+  will-change: transform;
 }
 
 .hero__overlay {
@@ -29,50 +31,87 @@
   inset: 0;
   background: linear-gradient(
     115deg,
-    rgba(35, 21, 14, 0.56) 0%,
-    rgba(35, 21, 14, 0.64) 48%,
+    rgba(35, 21, 14, 0.52) 0%,
+    rgba(35, 21, 14, 0.6) 45%,
     rgba(35, 21, 14, 0.78) 100%
   );
 }
 
-.hero__layout {
+/* PALCO INTEGRADO */
+.hero__stage {
   position: relative;
   z-index: 2;
+  width: 100%;
+  min-height: calc(100svh - 5.5rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem;
-  align-items: center;
+  grid-template-rows: auto auto;
+  align-items: end;
   justify-items: center;
-  text-align: center;
 }
 
-.hero__portrait-wrap {
-  width: min(100%, 340px);
+/* CAMADA 2 — MONOGRAMA DA */
+.hero__monogram-layer {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
 }
 
-.hero__portrait-frame {
+.hero__monogram-letters {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(11rem, 34vw, 24rem);
+  line-height: 0.85;
+  color: rgba(243, 232, 216, 0.14);
+  letter-spacing: -0.06em;
+}
+
+.hero__monogram-a {
+  margin-left: -0.14em;
+  color: rgba(181, 118, 61, 0.2);
+}
+
+/* CAMADA 3 — CONFEITEIRA COM TRANSPARÊNCIA REAL */
+.hero__chef-layer {
   position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: 220px 220px 20px 20px;
-  overflow: hidden;
-  background-color: var(--color-ivory);
-  border: 1px solid rgba(251, 247, 240, 0.45);
-  box-shadow: 0 28px 65px -18px rgba(24, 14, 9, 0.58);
+  z-index: 2;
+  grid-row: 1;
+  width: min(86vw, 390px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
 }
 
-.hero__portrait-img {
+.hero__chef-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  max-height: 54svh;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 22px 38px rgba(18, 10, 6, 0.55));
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
-.hero__brand-col {
+/* CAMADA 2b & 4 — IDENTIDADE DA MARCA */
+.hero__brand-layer {
+  position: relative;
+  z-index: 3;
+  grid-row: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
-  max-width: 560px;
+  text-align: center;
+  gap: 0.85rem;
+  padding-bottom: 4.25rem;
+  margin-top: 0.75rem;
+  max-width: 540px;
 }
 
 .hero__eyebrow {
@@ -84,70 +123,96 @@
 }
 
 .hero__title {
-  font-size: clamp(2.65rem, 5.4vw, 4.85rem);
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
   color: var(--color-ivory);
-  line-height: 1.02;
+  line-height: 1;
+  text-shadow: 0 4px 24px rgba(18, 10, 6, 0.45);
+}
+
+.hero__divider {
+  width: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-caramel), transparent);
+  transform-origin: center;
 }
 
 .hero__signature {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
   color: var(--color-champagne);
-  letter-spacing: 0.02em;
-}
-
-.hero__signature-line {
-  width: 2.25rem;
-  height: 1px;
-  background-color: var(--color-caramel);
+  letter-spacing: 0.04em;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 0.75rem;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
 }
 
 .hero__scroll-indicator {
   position: absolute;
-  bottom: 1.5rem;
+  bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: 4;
 }
 
 .hero__scroll-line {
   display: block;
   width: 1px;
-  height: 2.25rem;
+  height: 2rem;
   background: linear-gradient(to bottom, rgba(251, 247, 240, 0.8), transparent);
 }
 
+/* DESKTOP — SOBREPOSIÇÃO INTEGRADA */
 @media (min-width: 900px) {
-  .hero {
-    padding-block: 7rem 5rem;
-  }
-
-  .hero__layout {
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: clamp(2.5rem, 5vw, 5rem);
+  .hero__stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
     justify-items: start;
-    text-align: left;
   }
 
-  .hero__portrait-wrap {
-    width: min(100%, 420px);
+  .hero__monogram-layer {
+    top: 50%;
+    left: 44%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero__monogram-letters {
+    font-size: clamp(18rem, 26vw, 28rem);
+  }
+
+  .hero__chef-layer {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
     justify-self: center;
+    width: min(46vw, 540px);
   }
 
-  .hero__brand-col {
+  .hero__chef-img {
+    max-height: 84svh;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero__brand-layer {
+    grid-column: 2;
+    grid-row: 1;
     align-items: flex-start;
+    text-align: left;
+    margin-top: 0;
+    margin-left: -2.5rem;
+    padding-bottom: 0;
+  }
+
+  .hero__divider {
+    background: linear-gradient(90deg, var(--color-caramel), transparent);
+    transform-origin: left center;
   }
 
   .hero__actions {

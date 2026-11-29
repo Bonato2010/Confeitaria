@@ -39,20 +39,88 @@ export function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      gsap.from('.gs-hero', {
-        y: 28,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+      // Sequência coordenada de entrada do Hero
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      heroTl
+        .from('.gs-hero-kitchen', {
+          scale: 1.14,
+          opacity: 0,
+          duration: 1.2,
+          clearProps: 'opacity',
+        })
+        .from(
+          '.gs-hero-monogram',
+          {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            clearProps: 'opacity',
+          },
+          '-=0.85'
+        )
+        .from(
+          '.gs-hero-chef',
+          {
+            y: 36,
+            scale: 0.96,
+            opacity: 0,
+            duration: 1,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.7'
+        )
+        .from(
+          '.gs-hero-text',
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.1,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.65'
+        )
+        .from(
+          '.gs-hero-line',
+          {
+            scaleX: 0,
+            duration: 0.7,
+            clearProps: 'transform',
+          },
+          '-=0.6'
+        );
+
+      // Paralaxe sutil controlada no scroll do Hero
+      gsap.to('.gs-hero-kitchen', {
+        yPercent: 10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#inicio',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
       });
 
-      gsap.utils.toArray<HTMLElement>('.gs-reveal').forEach((element) => {
+      gsap.to('.gs-hero-monogram', {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#inicio',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      // Revelação progressiva das demais seções (sem reanimar ao subir/descer)
+      gsap.utils.toArray<HTMLElement>('.gs-reveal').forEach((element, idx) => {
         gsap.from(element, {
-          y: 24,
+          y: 26,
           opacity: 0,
           duration: 0.85,
+          delay: (idx % 3) * 0.06,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
