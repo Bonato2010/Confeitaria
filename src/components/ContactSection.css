@@ -1,0 +1,36 @@
+.contact {
+  background-color: var(--color-champagne);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact__box {
+  max-width: 720px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.contact__box .eyebrow::before {
+  display: none;
+}
+
+.contact__title {
+  font-size: var(--text-3xl);
+}
+
+.contact__lead {
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  max-width: 50ch;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}

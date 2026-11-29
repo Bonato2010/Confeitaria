@@ -1,0 +1,63 @@
+.custom-orders {
+  background-color: var(--color-cream);
+  border-block: 1px solid var(--color-border);
+}
+
+.custom-orders__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.custom-orders__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.custom-orders__title {
+  font-size: var(--text-3xl);
+}
+
+.custom-orders__lead {
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  max-width: 48ch;
+}
+
+.custom-orders__cta-wrap {
+  margin-top: 0.5rem;
+}
+
+.custom-orders__cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.custom-order-item {
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.custom-order-item__title {
+  font-size: 1.45rem;
+}
+
+.custom-order-item__desc {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 900px) {
+  .custom-orders__grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4rem;
+  }
+}
