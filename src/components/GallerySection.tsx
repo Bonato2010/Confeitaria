@@ -1,27 +1,32 @@
+import { useState } from 'react';
+import { Expand } from 'lucide-react';
+import { AtelierLightbox, type LightboxSlide } from './AtelierLightbox';
 import './GallerySection.css';
 
-const GALLERY_IMAGES = [
+const GALLERY_IMAGES: LightboxSlide[] = [
   {
     src: '/images/hero-patisserie.jpg',
     alt: 'Composição editorial de alta confeitaria com brilho espelhado',
-    caption: 'Acabamento & Textura',
-    featured: true,
+    title: 'Acabamento & Textura',
+    description: 'Referência visual de glaçagem espelhada em chocolate e caramelo.',
   },
   {
     src: '/images/ingredients-still-life.jpg',
     alt: 'Ingredientes selecionados de pâtisserie em composição clássica',
-    caption: 'Matéria-Prima Nobre',
-    featured: false,
+    title: 'Matéria-Prima Nobre',
+    description: 'Cacau, baunilha e ingredientes selecionados que guiam o ateliê.',
   },
   {
     src: '/images/atelier-atmosphere.jpg',
     alt: 'Ambiente editorial de pâtisserie com luz natural',
-    caption: 'Atmosfera do Ateliê',
-    featured: false,
+    title: 'Atmosfera do Ateliê',
+    description: 'Luz natural e estética inspirada nas pâtisseries francesas.',
   },
 ];
 
 export function GallerySection() {
+  const [lightboxIndex, setLightboxIndex] = useState<number>(-1);
+
   return (
     <section id="galeria" className="section gallery">
       <div className="container">
@@ -36,23 +41,40 @@ export function GallerySection() {
         </header>
 
         <div className="gallery__grid">
-          {GALLERY_IMAGES.map((item) => (
+          {GALLERY_IMAGES.map((item, idx) => (
             <figure
               key={item.src}
-              className={`gallery__item gs-reveal ${item.featured ? 'gallery__item--featured' : ''}`}
+              className={`gallery__item gs-reveal ${idx === 0 ? 'gallery__item--featured' : ''}`}
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="gallery__image"
-              />
-              <figcaption className="gallery__caption">{item.caption}</figcaption>
+              <button
+                type="button"
+                className="gallery__trigger"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`Ampliar imagem: ${item.title ?? item.alt}`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="gallery__image"
+                />
+                <span className="gallery__zoom-badge" aria-hidden="true">
+                  <Expand size={14} />
+                </span>
+                <figcaption className="gallery__caption">{item.title}</figcaption>
+              </button>
             </figure>
           ))}
         </div>
       </div>
+
+      <AtelierLightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        slides={GALLERY_IMAGES}
+        onClose={() => setLightboxIndex(-1)}
+      />
     </section>
   );
 }

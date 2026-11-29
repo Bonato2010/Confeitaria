@@ -42,9 +42,12 @@
 }
 
 .collection-card__media {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: var(--color-beige);
+  cursor: zoom-in;
 }
 
 .collection-card__image {

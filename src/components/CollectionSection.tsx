@@ -1,7 +1,18 @@
+import { useState } from 'react';
 import { COLLECTION_ITEMS } from '../data/atelierData';
+import { AtelierLightbox } from './AtelierLightbox';
 import './CollectionSection.css';
 
 export function CollectionSection() {
+  const [lightboxIndex, setLightboxIndex] = useState<number>(-1);
+
+  const slides = COLLECTION_ITEMS.map((item) => ({
+    src: item.image,
+    alt: item.alt,
+    title: item.title,
+    description: item.description,
+  }));
+
   return (
     <section id="colecao" className="section collection">
       <div className="container">
@@ -16,9 +27,14 @@ export function CollectionSection() {
         </header>
 
         <div className="collection__grid">
-          {COLLECTION_ITEMS.map((item) => (
+          {COLLECTION_ITEMS.map((item, idx) => (
             <article key={item.id} className="collection-card gs-reveal">
-              <div className="collection-card__media">
+              <button
+                type="button"
+                className="collection-card__media"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`Ampliar ${item.title}`}
+              >
                 <img
                   src={item.image}
                   alt={item.alt}
@@ -26,7 +42,7 @@ export function CollectionSection() {
                   decoding="async"
                   className="collection-card__image"
                 />
-              </div>
+              </button>
               <div className="collection-card__body">
                 <span className="collection-card__category">{item.category}</span>
                 <h3 className="collection-card__title serif-title">{item.title}</h3>
@@ -36,6 +52,13 @@ export function CollectionSection() {
           ))}
         </div>
       </div>
+
+      <AtelierLightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        slides={slides}
+        onClose={() => setLightboxIndex(-1)}
+      />
     </section>
   );
 }

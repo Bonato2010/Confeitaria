@@ -1,0 +1,23 @@
+.atelier-lightbox {
+  --yarl__color_backdrop: rgba(24, 14, 9, 0.94);
+  --yarl__color_button: #fbf7f0;
+  --yarl__color_button_active: #dfcdb7;
+  --yarl__slide_captions_container_background: linear-gradient(
+    to top,
+    rgba(24, 14, 9, 0.85),
+    transparent
+  );
+}
+
+.atelier-lightbox .yarl__slide_title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+}
+
+.atelier-lightbox .yarl__slide_description {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-champagne);
+}
